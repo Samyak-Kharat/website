@@ -9,6 +9,7 @@ import { initHeroSim } from "./modules/hero-sim.js";
 import { initAmbient } from "./modules/ambient.js";
 import { initReveal } from "./modules/reveal.js";
 import { initNav } from "./modules/nav.js";
+import { initAnalytics } from "./modules/analytics.js";
 import { centreNameDuringBoot } from "./modules/boot-name.js";
 
 const esc = (s) =>
@@ -59,16 +60,16 @@ function renderProfile() {
     profile.experience
       .map(
         (x) => `
-        <article class="entry">
-          <p class="entry__period">${esc(x.period)}</p>
-          <div class="entry__body">
+        <details class="entry">
+          <summary class="entry__summary">
+            <span class="entry__period">${esc(x.period)}</span>
             <h3 class="entry__role">${esc(x.role)}</h3>
-            <p class="entry__org">${esc(x.org)}</p>
-            <ul class="entry__points">
-              ${x.points.map((p) => `<li>${esc(p)}</li>`).join("")}
-            </ul>
-          </div>
-        </article>`
+            <span class="entry__org">${esc(x.org)}</span>
+          </summary>
+          <ul class="entry__points">
+            ${x.points.map((p) => `<li>${esc(p)}</li>`).join("")}
+          </ul>
+        </details>`
       )
       .join("")
   );
@@ -134,6 +135,7 @@ function renderProjects() {
             <ul class="chips">
               ${p.tech.map((t) => `<li class="chip">${esc(t)}</li>`).join("")}
             </ul>
+            <p class="project-card__cue" aria-hidden="true">View project &rarr;</p>
           </div>
         </article>`
       )
@@ -160,3 +162,4 @@ initHeroSim(document.querySelector("[data-hero-canvas]"), {
 });
 initAmbient(document.querySelector("[data-ambient]"));
 initReveal();
+initAnalytics();

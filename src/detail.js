@@ -10,6 +10,7 @@ import { initNav } from "./modules/nav.js";
 import { initYouTube } from "./modules/youtube.js";
 import { initAmbient } from "./modules/ambient.js";
 import { initReveal } from "./modules/reveal.js";
+import { initAnalytics } from "./modules/analytics.js";
 
 const esc = (s) =>
   String(s).replace(
@@ -108,19 +109,6 @@ function galleryItem(item) {
       </figure>`;
   }
 
-  if (item.kind === "video") {
-    // Silent looping video is still motion, so hand over the controls instead
-    // of autoplaying when the visitor has asked for less of it.
-    const playback = reducedMotion
-      ? "controls preload=\"metadata\""
-      : "autoplay muted loop playsinline preload=\"metadata\"";
-    return `
-      <figure class="media media--wide">
-        <video class="media__el" src="${esc(asset(item.src))}" ${playback}></video>
-        <figcaption class="media__caption">${esc(item.caption)}</figcaption>
-      </figure>`;
-  }
-
   return `
     <figure class="media media--wide">
       <img class="media__el" src="${esc(asset(item.src))}" alt="${esc(item.caption)}" loading="lazy" />
@@ -208,3 +196,4 @@ initNav(document.querySelector("[data-nav]"));
 initYouTube(document);
 initAmbient(document.querySelector("[data-ambient]"));
 initReveal();
+initAnalytics();

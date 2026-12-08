@@ -1,6 +1,8 @@
 // Click-to-play YouTube. The page ships a thumbnail; the real iframe is only
 // created when someone asks for it, then autoplays so the click is the play.
 
+import { track } from "./analytics.js";
+
 export function initYouTube(scope) {
   // maxresdefault is the sharp one but doesn't exist for every video, so drop
   // to hqdefault when it 404s. Capture phase — img errors don't bubble.
@@ -30,5 +32,6 @@ export function initYouTube(scope) {
     frame.referrerPolicy = "strict-origin-when-cross-origin";
 
     button.replaceWith(frame);
+    track(`video-play-${id}`);
   });
 }

@@ -28,8 +28,8 @@ export const projects = [
     },
 
     gallery: [
-      { kind: "video", src: "media/r2-2024/run.mp4", caption: "R2 running a match" },
-      { kind: "video", src: "media/r2-2024/dashboard.webm", caption: "Navigation dashboard during a test run" },
+      { kind: "youtube", id: "kM2AxOejYio", caption: "R2 running a match" },
+      { kind: "youtube", id: "nOR7Og9K2n4", caption: "Navigation dashboard during a test run" },
       { kind: "image", src: "media/r2-2024/team.webp", caption: "MIT Tech Team, 2024" },
       { kind: "youtube", id: "ZlPmcB6rSR4", caption: "The R2 journey" },
     ],
@@ -94,7 +94,7 @@ export const projects = [
     },
 
     gallery: [
-      { kind: "video", src: "media/jump-bot/dunk.mp4", caption: "The dunk" },
+      { kind: "youtube", id: "9TAc7WVs6mM", caption: "The dunk" },
       { kind: "image", src: "media/jump-bot/lidar-rig.jpeg", caption: "LiDAR auto-aim rig during testing" },
       { kind: "youtube", id: "ubrNTWUxuLw", portrait: true, caption: "Build progress" },
     ],
@@ -158,8 +158,8 @@ export const projects = [
     },
 
     gallery: [
-      { kind: "video", src: "media/r2-2026/step.mp4", caption: "Climbing a step" },
-      { kind: "video", src: "media/r2-2026/siderun.mp4", caption: "A full run, side camera" },
+      { kind: "youtube", id: "sZVh2o-jsJs", caption: "Climbing a step" },
+      { kind: "youtube", id: "6doHRDXunGQ", caption: "A full run, side camera" },
       { kind: "youtube", id: "9kkgwjXrWwE", caption: "The 2026 journey" },
     ],
 
