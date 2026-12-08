@@ -4,15 +4,20 @@
 import { track } from "./analytics.js";
 
 export function initYouTube(scope) {
-  // maxresdefault is the sharp one but doesn't exist for every video, so drop
-  // to hqdefault when it 404s. Capture phase — img errors don't bubble.
+  // maxresdefault is the sharp one but doesn't exist for every video. YouTube's
+  // 404 still carries a 120px grey placeholder, which browsers usually show as a
+  // successful load, so check the size as well as listening for errors. Capture
+  // phase — img load and error don't bubble.
+  const useFallback = (img) => {
+    if (!img.dataset?.fallback) return;
+    img.src = img.dataset.fallback;
+    delete img.dataset.fallback;
+  };
+  scope.addEventListener("error", (e) => useFallback(e.target), true);
   scope.addEventListener(
-    "error",
+    "load",
     (e) => {
-      const img = e.target;
-      if (!img.dataset?.fallback) return;
-      img.src = img.dataset.fallback;
-      delete img.dataset.fallback;
+      if (e.target.naturalWidth <= 120) useFallback(e.target);
     },
     true
   );
